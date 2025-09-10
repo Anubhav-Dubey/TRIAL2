@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Irrigation System Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🌱 Smart Irrigation Dashboard</h1>
+    <button id="themeToggle">🌙</button>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Soil Moisture</h2>
+      <input type="range" id="moistureSlider" min="0" max="100" value="50" />
+      <p>Current Moisture: <span id="moistureValue">50%</span></p>
+    </section>
+
+    <section class="card">
+      <h2>Control</h2>
+      <button id="autoModeBtn">Auto Mode</button>
+      <button id="manualModeBtn">Manual Mode</button>
+      <button id="startStopBtn">💧 Start Watering</button>
+      <div id="waterAnimation"></div>
+    </section>
+
+    <section class="card">
+      <h2>Schedule</h2>
+      <label>Set Time: <input type="time" id="scheduleTime" /></label>
+      <button id="setScheduleBtn">Set Schedule</button>
+    </section>
+
+    <section class="card">
+      <h2>Activity Log</h2>
+      <ul id="log"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Moisture Chart</h2>
+      <canvas id="moistureChart"></canvas>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<div id="env-data" style="display: flex; gap: 20px; justify-content: center; margin: 20px 0;">
+  <img src="generated-image.jpg" alt="Rainfall chart" style="max-width: 180px; border-radius: 12px; box-shadow: 0 1px 6px rgba(0,0,0,0.1);" />
+  <img src="generated-image-1.jpg" alt="Temperature bars" style="max-width: 180px; border-radius: 12px; box-shadow: 0 1px 6px rgba(0,0,0,0.1);" />
+  <img src="generated-image-2.jpg" alt="Humidity" style="max-width: 140px; border-radius: 12px; box-shadow: 0 1px 6px rgba(0,0,0,0.1);" />
+</div>
+
+</body>
+</html>

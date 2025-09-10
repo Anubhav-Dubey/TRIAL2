@@ -1,0 +1,128 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(to right, #a8edea, #fed6e3);
+  min-height: 100vh;
+  transition: background 0.5s ease-in-out;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+  font-size: 1.8rem;
+  color: #2c3e50;
+}
+
+#themeToggle {
+  border: none;
+  background: transparent;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+button {
+  margin: 0.3rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  background: linear-gradient(135deg, #74ebd5, #9face6);
+  color: #fff;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+#moistureSlider {
+  width: 100%;
+  margin: 1rem 0;
+}
+
+#log {
+  list-style: none;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+#log li {
+  margin-bottom: 0.5rem;
+  padding: 0.5rem;
+  background: #f1f2f6;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Water animation */
+#waterAnimation {
+  display: none;
+  margin-top: 10px;
+  width: 100%;
+  height: 40px;
+  background: linear-gradient(to top, #3498db, #5dade2);
+  border-radius: 8px;
+  animation: waterFlow 1.2s infinite linear;
+}
+
+@keyframes waterFlow {
+  0% { background-position: 0 0; }
+  100% { background-position: 40px 0; }
+}
+
+/* Dark mode */
+body.dark {
+  background: linear-gradient(to right, #232526, #414345);
+  color: white;
+}
+
+body.dark h1, body.dark h2 {
+  color: #fff;
+}
+
+body.dark .card {
+  background: rgba(0,0,0,0.6);
+  color: white;
+}
